@@ -1,6 +1,7 @@
 import express from 'express'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import uploadRouter from './routes/upload.js';
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -48,5 +49,11 @@ app.get('/api-data', (req, res) => {
 app.get('/healthz', (req, res) => {
   res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() })
 })
+
+// Serve static files from the 'uploads' directory
+app.use('/uploads', express.static(path.join(__dirname, './uploads')));
+
+// Routes
+app.use('/api', uploadRouter);
 
 export default app
