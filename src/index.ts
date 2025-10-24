@@ -25,7 +25,7 @@ app.get('/', (req, res) => {
           <a href="/api-data">API Data</a>
           <a href="/healthz">Health</a>
         </nav>
-        <h1>Welcome to Express on Vercel 🚀</h1>
+        <h1>Welcome to Express on Vercel Edited 🚀</h1>
         <p>This is a minimal example without a database or forms.</p>
         <img src="/logo.png" alt="Logo" width="120" />
       </body>
@@ -50,10 +50,11 @@ app.get('/healthz', (req, res) => {
   res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() })
 })
 
-// Serve static files from the 'uploads' directory
-app.use('/uploads', express.static(path.join(__dirname, './uploads')));
+// // Serve static files from the 'uploads' directory
+// app.use('/uploads', express.static(path.join(__dirname, './uploads')));
+// // Routes
+// app.use('/api', uploadRouter);
 
-// Routes
 app.use('/api', uploadRouter);
 
 export default app
